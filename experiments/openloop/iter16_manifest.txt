@@ -1,0 +1,4 @@
+# ITER16 Spot-safe campaign manifest (k4, d_h=64, seeds 0..2)
+experiments/openloop/iter16_k4_s0.final.json|experiments/openloop/run_iter16.py --seed 0 --device cuda
+experiments/openloop/iter16_k4_s1.final.json|experiments/openloop/run_iter16.py --seed 1 --device cuda
+experiments/openloop/iter16_k4_s2.final.json|experiments/openloop/run_iter16.py --seed 2 --device cuda

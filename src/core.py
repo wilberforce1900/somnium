@@ -126,11 +126,16 @@ class WorldModel(nn.Module):
         obs_next_seq: torch.Tensor,
         rew_seq: torch.Tensor,
         input_noise: float = 0.0,
+        self_feed_prob: float = 0.0,
+        ground_init: bool = False,
     ):
         """潜态预测 + 奖励/obs 接地。
 
         input_noise > 0：输入加噪、目标保持干净——反向学习的去噪回放入口
-        （dream.py 用）。返回 (total_loss, parts dict)。
+        （dream.py 用）。
+        self_feed_prob > 0：闭环计划采样（t>=1 以该概率喂自身 decode_obs(h)）。
+        ground_init=True：用 ground(obs[:, 0]) 而非 substrate.spawn(B) 初始化。
+        返回 (total_loss, parts dict)。
         """
         dev = next(self.substrate.cell.parameters()).device
         obs_seq = obs_seq.to(dev)
@@ -143,13 +148,21 @@ class WorldModel(nn.Module):
             if input_noise > 0
             else obs_seq
         )
-        h = self.substrate.spawn(B).h
+        h = self.ground(obs_seq[:, 0]) if ground_init else self.substrate.spawn(B).h
         l_pred = l_rew = l_dec = l_cb = l_var = 0.0
         alpha_sum = 0.0
         idxs = []
         hs = []
+        prev_pred = None
         for t in range(T):
-            h, a = self.rollout_step(h, obs_in[:, t], act_seq[:, t])
+            if t == 0 or self_feed_prob <= 0.0:
+                obs_t = obs_in[:, t]
+            elif self_feed_prob >= 1.0:
+                obs_t = prev_pred
+            else:
+                mask = (torch.rand(B, 1, device=dev) < self_feed_prob).to(obs_in.dtype)
+                obs_t = mask * prev_pred + (1.0 - mask) * obs_in[:, t]
+            h, a = self.rollout_step(h, obs_t, act_seq[:, t])
             alpha_sum = alpha_sum + a.mean()
             with torch.no_grad():
                 target = self.embed(obs_next_seq[:, t])
@@ -161,7 +174,9 @@ class WorldModel(nn.Module):
             l_var = l_var + 0.5 * (
                 logvar + (rew_seq[:, t] - r_hat).detach() ** 2 / logvar.exp()
             ).mean()
-            l_dec = l_dec + F.mse_loss(self.decode_obs(h), obs_next_seq[:, t])
+            pred_obs = self.decode_obs(h)
+            l_dec = l_dec + F.mse_loss(pred_obs, obs_next_seq[:, t])
+            prev_pred = pred_obs
             if self.codebook is not None:
                 cb_t, idx_t = self.codebook.vq_loss(h)
                 l_cb = l_cb + cb_t

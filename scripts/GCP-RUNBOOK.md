@@ -93,3 +93,39 @@ sh scripts/cloud_down.sh <USER>@<VM外网IP>   # 结果回本机
 **读权限一次性放行（已执行）**：`chmod 755 /home/<USER_HUMAN> &&
 chmod -R a+rX ~/somnium_code ~/plateau.log`（755=可读不可写，单租户 VM 安全）。
 写侧不开放——跨身份写入一律走 GitHub 或 /tmp。
+
+---
+
+## 2026-12-03 Live VM Upgrade Addendum (`ai-somnium-trainer`)
+
+> Reflects live `gcloud` state and upgraded environment as of **2026-12-03** (historical sections above preserved for auditability).
+
+| Item | Current Value |
+|---|---|
+| Project / VM | `ai-somnium-experiments` / `ai-somnium-trainer` |
+| Zone | **`us-central1-a`** (migrated from `us-west4-c`) |
+| Machine / GPU | **`g2-standard-4`** (4 vCPU, 16 GB RAM + 24 GB `/swapfile`) + **1× NVIDIA L4 24 GB** |
+| Provisioning | **`SPOT`** (`preemptible: true`, `instanceTerminationAction: STOP`) |
+| Disk | **160 GB** `pd-balanced` NVMe (shared with `~/ComfyUI` weights — always run `df -h /` before launching) |
+| Python Env | `~/venvs/torch` (**PyTorch `2.14.1+cu130` + `SageAttention`**) |
+| Remaining Budget | **$101.18** GCP credit expiring **2026-12-15** |
+
+### Start / Stop Commands (Windows PowerShell)
+
+```powershell
+# Start VM
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances start ai-somnium-trainer --zone=us-central1-a --project=ai-somnium-experiments
+
+# Check status & external IP
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances describe ai-somnium-trainer --zone=us-central1-a --project=ai-somnium-experiments --format="yaml(status,networkInterfaces[0].accessConfigs[0].natIP)"
+
+# Stop VM immediately when done
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances stop ai-somnium-trainer --zone=us-central1-a --project=ai-somnium-experiments
+```
+
+### Spot-Safe Campaign Execution
+
+- Always use `scripts/run_spot_campaign.sh <manifest>` for multi-run sweeps so Spot preemptions (`STOP`) resume idempotently by skipping any run whose `*.final.json` already exists.
+- Keep `g2-standard-4` Spot for Somnium training (P1–P3); do not resize to `g2-standard-12` unless a future workload explicitly needs >16 GB host RAM.
+- Pin all seeds/arms of a campaign (`ITER16+`) to this same VM and `PyTorch 2.14.1+cu130` build.
+
