@@ -53,4 +53,22 @@
 
 ## 负结果登记 (Negative Result Registry)
 
-- `results/registry.md` row: *(to be filled after execution)*
+- `results/registry.md` row: `2026-12-03 | ITER16b openloop-dual` (`full·cuda/openloop`).
+
+---
+
+## §-R 裁决 (2026-12-03, 3/3 runs on `ai-somnium-trainer` `us-central1-b` L4 Spot)
+
+**Verdict: KILL / CLOSED (Primary Gate 2/3 PASS; Secondary Gate 3/3 FAIL → Kill Criterion Triggered)**
+
+| Seed | `R²_1` (base / dual / Δ) | `R²_8` (base / dual / Δ) | `R²_16` (base / dual / AR / Δ vs base) | Compounding `MSE_16/MSE_1` (base / dual / AR) |
+|---|---|---|---|---|
+| **0** | 77.61 / 53.18 / **−24.43 pp** | 31.45 / 48.43 / **+16.98 pp** | 3.06 / 47.34 / 72.59 / **+44.28 pp** | 4.33× / **1.12×** / 4.61× |
+| **1** | 83.24 / 51.53 / **−31.71 pp** | 20.65 / 13.07 / **−7.58 pp** | −15.63 / −18.96 / 86.20 / **−3.33 pp** | 6.90× / **2.45×** / 7.60× |
+| **2** | 78.55 / 54.84 / **−23.71 pp** | 39.48 / 36.56 / **−2.92 pp** | 15.96 / 27.33 / 87.62 / **+11.37 pp** | 3.92× / **1.61×** / 8.11× |
+| **Mean** | 79.80 / 53.18 / **−26.62 pp** | 30.53 / 32.69 / **+2.16 pp** | 1.13 / 18.57 / 82.14 / **+17.44 pp** | 5.05× / **1.73×** / 6.78× |
+
+- **Primary Gate (`ΔR²_16 ≥ +5.0 pp` on ≥2/3 seeds)**: **2/3** (`+44.28 / −3.33 / +11.37 pp`, mean `+17.44 pp`); compounding `1.73×` (vs `5.05×` base, `6.78×` AR).
+- **Secondary Gate (`k=1` drop `≤ 2.0 pp`)**: **FAILED 3/3** (`−24.43 / −31.71 / −23.71 pp`, mean `−26.62 pp`).
+- **Conclusion**: Even with 50% `L_tf(ground_init=True)` anchoring, training `d_h=64` through `decode_obs -> embed` self-feedback trades ~25 pp of 1-step precision for rollout flatness (`k=1` vs `k=16` Pareto trade-off) and still trails AR (`82.14%`) at `k=16`. Per the locked Kill Criterion, **P1 `d_h=64` open-loop line is closed**; proceed to **P2 (`ITER17` slot/compressive memory organ)**.
+
