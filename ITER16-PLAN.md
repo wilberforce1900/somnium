@@ -69,4 +69,22 @@
 
 ## 负结果登记 (Negative Result Registry)
 
-- `results/registry.md` row: *(to be filled after execution)*
+- `results/registry.md` row: `2026-12-03 | ITER16 openloop-ss` (`full·cuda/openloop`).
+
+---
+
+## §-R 裁决 (2026-12-03, 3/3 runs on `ai-somnium-trainer` L4 Spot, ~1h55m)
+
+**Verdict: PARTIAL PASS (Primary Gate 3/3 PASS; Secondary Gate 3/3 FAIL)**
+
+| Seed | `R²_1` (base / rollout / Δ) | `R²_8` (base / rollout / Δ) | `R²_16` (base / rollout / AR / Δ vs base) | Compounding `MSE_16/MSE_1` (base / rollout / AR) |
+|---|---|---|---|---|
+| **0** | 77.61 / 56.11 / **−21.50 pp** | 31.45 / 53.13 / **+21.68 pp** | 3.06 / 45.20 / 72.59 / **+42.14 pp** | 4.33× / **1.25×** / 4.61× |
+| **1** | 83.24 / 58.57 / **−24.67 pp** | 20.65 / 44.18 / **+23.53 pp** | −15.63 / 25.54 / 86.20 / **+41.17 pp** | 6.90× / **1.80×** / 7.60× |
+| **2** | 78.55 / 54.44 / **−24.11 pp** | 39.48 / 50.45 / **+10.97 pp** | 15.96 / 44.64 / 87.62 / **+28.68 pp** | 3.92× / **1.22×** / 8.11× |
+| **Mean** | 79.80 / 56.37 / **−23.43 pp** | 30.53 / 49.25 / **+18.73 pp** | 1.13 / 38.46 / 82.14 / **+37.33 pp** | 5.05× / **1.42×** / 6.78× |
+
+- **Primary Gate (`ΔR²_16 ≥ +5.0 pp` on ≥2/3 seeds)**: **PASSED 3/3** (`+42.14 / +41.17 / +28.68 pp`, mean `+37.33 pp`). Error compounding dropped from `5.05×` (base) and `6.78×` (AR) down to **`1.42×`**.
+- **Secondary Gate (`k=1` drop `≤ 2.0 pp` on ≥2/3 seeds)**: **FAILED 3/3** (`−21.50 / −24.67 / −24.11 pp`, mean `−23.43 pp`).
+- **Diagnosis & Next Step**: Ramping `p_self` to `1.0` for cycles `1201..2400` completely removed teacher-forced `k=1` anchoring during the second half of training, trading `k=1` precision for `k=16` rollout stability. Before escalating to `d_h=256`, the clean follow-up is **`ITER16b`** (dual-loss `L_tf + L_rollout` or capped `p_self ≤ 0.5`) to preserve `k=1` while keeping the `+37 pp` `k=16` gain.
+
