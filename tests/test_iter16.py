@@ -84,3 +84,38 @@ def test_run_iter16_tiny_end_to_end(tmp_path, monkeypatch):
         assert key in loaded
         assert isinstance(loaded[key], float)
     assert rec["params_som"] > 0
+
+
+def test_run_iter16b_tiny_end_to_end(tmp_path, monkeypatch):
+    import experiments.openloop.run_iter16b as R
+
+    monkeypatch.setattr(R, "OUT", tmp_path)
+    rec = R.run_iter16b(
+        0,
+        torch.device("cpu"),
+        cycles=6,
+        batch=8,
+        t_win=4,
+        hidden=8,
+        ep_per_cycle=2,
+        wake_batches=2,
+    )
+    final_path = tmp_path / "iter16b_k4_s0.final.json"
+    jsonl_path = tmp_path / "iter16b_k4_s0.jsonl"
+    assert final_path.is_file()
+    assert jsonl_path.is_file()
+
+    loaded = json.loads(final_path.read_text(encoding="utf-8"))
+    for key in (
+        "delta_r2_16_dual_vs_base",
+        "delta_r2_8_dual_vs_base",
+        "delta_r2_1_dual_vs_base",
+        "delta_r2_16_dual_vs_ar",
+        "delta_r2_16_base_vs_ar",
+        "compound_base",
+        "compound_dual",
+        "compound_ar",
+    ):
+        assert key in loaded
+        assert isinstance(loaded[key], float)
+    assert rec["params_som"] > 0
