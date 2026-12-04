@@ -1,0 +1,4 @@
+# ITER17 Spot-safe campaign manifest (delayed-cue, slot memory vs matched baseline, seeds 0..2)
+experiments/memory/iter17_cue_s0.final.json|experiments/memory/run_iter17.py --seed 0 --device cuda
+experiments/memory/iter17_cue_s1.final.json|experiments/memory/run_iter17.py --seed 1 --device cuda
+experiments/memory/iter17_cue_s2.final.json|experiments/memory/run_iter17.py --seed 2 --device cuda
