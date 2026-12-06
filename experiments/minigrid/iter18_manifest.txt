@@ -1,0 +1,4 @@
+# ITER18 Spot-safe campaign manifest (MiniGrid-DoorKey-6x6-v0, seeds 0..2)
+experiments/minigrid/iter18_mg_s0.final.json|experiments/minigrid/run_iter18.py --seed 0 --device cuda
+experiments/minigrid/iter18_mg_s1.final.json|experiments/minigrid/run_iter18.py --seed 1 --device cuda
+experiments/minigrid/iter18_mg_s2.final.json|experiments/minigrid/run_iter18.py --seed 2 --device cuda
