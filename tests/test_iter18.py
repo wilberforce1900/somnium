@@ -17,12 +17,11 @@ def test_minigrid_episode_shapes():
     import experiments.minigrid.run_iter18 as R
 
     env = gym.make(R.ENV_ID)
-    obs, act, obs_next, rew = R.collect_minigrid_episode(env, 16, random.Random(0))
+    obs, act, rew, rare = R.collect_minigrid_episode(env, 16, random.Random(0))
     env.close()
-    assert obs.ndim == 2 and obs.shape[1] == R.D_OBS
-    assert obs_next.shape == obs.shape
-    assert act.shape == (obs.shape[0],)
-    assert rew.shape == (obs.shape[0],)
+    assert obs.ndim == 2 and obs.shape == (act.shape[0] + 1, R.D_OBS)
+    assert rew.shape == act.shape
+    assert rare.shape == act.shape and rare.dtype == torch.bool
     assert float(obs.max()) <= 1.0 and float(obs.min()) >= 0.0
 
 

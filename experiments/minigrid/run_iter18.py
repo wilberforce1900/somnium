@@ -44,30 +44,28 @@ def _obs_vec(obs_dict: dict) -> torch.Tensor:
 
 def collect_minigrid_episode(env, horizon: int, rng: random.Random):
     obs_dict, _ = env.reset(seed=rng.randint(0, 10**9))
-    obs_t = _obs_vec(obs_dict)
-    obs_l, act_l, obs_next_l, rew_l = [], [], [], []
+    obs_l = [_obs_vec(obs_dict)]
+    act_l, rew_l, rare_l = [], [], []
     for _ in range(horizon):
         a = rng.randrange(N_ACTIONS)
         nxt_dict, r, term, trunc, _ = env.step(a)
-        nxt_t = _obs_vec(nxt_dict)
-        obs_l.append(obs_t)
+        obs_l.append(_obs_vec(nxt_dict))
         act_l.append(a)
-        obs_next_l.append(nxt_t)
         rew_l.append(float(r))
-        obs_t = nxt_t
+        rare_l.append(bool(r != 0.0))
         if term or trunc:
             break
-    if len(obs_l) < 2:
-        # Ensure minimum length >= 2 for window sampling
-        obs_l.append(obs_t)
+    while len(act_l) < 2:
+        # Ensure minimum length >= 2 (obs length T+1 >= 3) for window sampling
+        obs_l.append(obs_l[-1])
         act_l.append(0)
-        obs_next_l.append(obs_t)
         rew_l.append(0.0)
+        rare_l.append(False)
     return (
         torch.stack(obs_l),
         torch.tensor(act_l, dtype=torch.long),
-        torch.stack(obs_next_l),
         torch.tensor(rew_l, dtype=torch.float32),
+        torch.tensor(rare_l, dtype=torch.bool),
     )
 
 
