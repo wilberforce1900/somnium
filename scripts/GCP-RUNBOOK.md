@@ -103,7 +103,7 @@ chmod -R a+rX ~/somnium_code ~/plateau.log`（755=可读不可写，单租户 VM
 | Item | Current Value |
 |---|---|
 | Project / VM | `ai-somnium-experiments` / `ai-somnium-trainer` |
-| Zone | **`us-central1-b`** (migrated 2026-12-03 from `us-central1-a` after L4 stockout) |
+| Zone | **`us-west4-c`** (migrated 2026-12-06 from `us-central1-b` after L4 stockout) |
 | Machine / GPU | **`g2-standard-4`** (4 vCPU, 16 GB RAM + 24 GB `/swapfile`) + **1× NVIDIA L4 24 GB** |
 | Provisioning | **`SPOT`** (`preemptible: true`, `instanceTerminationAction: STOP`) |
 | Disk | **160 GB** `pd-balanced` NVMe (shared with `~/ComfyUI` weights — always run `df -h /` before launching) |
@@ -114,13 +114,13 @@ chmod -R a+rX ~/somnium_code ~/plateau.log`（755=可读不可写，单租户 VM
 
 ```powershell
 # Start VM
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances start ai-somnium-trainer --zone=us-central1-b --project=ai-somnium-experiments
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances start ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments
 
 # Check status & external IP
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances describe ai-somnium-trainer --zone=us-central1-b --project=ai-somnium-experiments --format="yaml(status,networkInterfaces[0].accessConfigs[0].natIP)"
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances describe ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments --format="yaml(status,networkInterfaces[0].accessConfigs[0].natIP)"
 
 # Stop VM immediately when done
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances stop ai-somnium-trainer --zone=us-central1-b --project=ai-somnium-experiments
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances stop ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments
 ```
 
 ### Spot-Safe Campaign Execution

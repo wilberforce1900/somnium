@@ -55,4 +55,25 @@
 
 ## 负结果登记 (Negative Result Registry)
 
-- `results/registry.md` row: *(to be filled after execution)*
+- `results/registry.md` row: `2026-12-06 | ITER17 grid-cue-slot` (`full·cuda/memory`).
+
+---
+
+## §-R 裁决 (2026-12-06, 3/3 runs on `ai-somnium-trainer` `us-west4-c` L4 Spot, ~51m)
+
+**Verdict: KILL / CLOSED (Floor 3/3 PASS; G1 0/3 FAIL; G2 3/3 PASS → Kill Criterion Triggered 2/3)**
+
+| Seed | `acc_base` (`D=2 / 32 / 64`) | `acc_mem` (`D=2 / 32 / 64`) | `ratio_64` | `Δacc_64` | `Δacc_2` | `gate_cue / rest` |
+|---|---|---|---|---|---|---|
+| **0** | 0.4170 / 0.3862 / 0.3623 | 0.4116 / 0.4058 / 0.4160 | **1.1482×** | +5.37 pp | −0.54 pp | 0.3970 / 0.1157 |
+| **1** | 0.4067 / 0.3618 / 0.3340 | 0.4209 / 0.4004 / 0.4077 | **1.2207×** | +7.37 pp | +1.42 pp | 0.3933 / 0.1285 |
+| **2** | 0.4072 / 0.3770 / 0.3496 | 0.4189 / 0.4102 / 0.3965 | **1.1342×** | +4.69 pp | +1.17 pp | 0.4357 / 0.1231 |
+| **Mean** | 0.4103 / 0.3750 / 0.3486 | 0.4171 / 0.4055 / 0.4067 | **1.1677×** | **+5.81 pp** | **+0.68 pp** | 0.4087 / 0.1224 |
+
+- **Param Match**: `params_mem = 23,052` (`d_h=64, K=16, d_m=32`) vs `params_base = 23,122` (`d_h=92`), `Δ = +0.30%`.
+- **Floor Gate (`acc_base["64"] <= 0.45`)**: **PASSED 3/3** (`0.3623 / 0.3340 / 0.3496`).
+- **Primary Gate (`G1`: `ratio_64 >= 2.0` ∧ `Δacc_64 >= +0.15`)**: **FAILED 0/3** (`1.15–1.22×`, `+4.69` to `+7.37 pp`).
+- **Secondary Gate (`G2`: `Δacc_2 >= -0.02`)**: **PASSED 3/3**.
+- **Kill Criterion (`Floor` ∧ `(ratio_64 < 1.2 ∨ Δacc_64 < +0.05)` on ≥2/3 seeds)**: **TRIGGERED 2/3** (`s0`: `ratio_64=1.1482`; `s2`: `ratio_64=1.1342, Δacc_64=+0.0469`).
+- **Conclusion**: While `SlotMemory` learned `~3.3×` cue-vs-distractor write-gate selectivity (`0.41` vs `0.12`) and consistently added `+4.7–7.4 pp` at `D=64`, soft location-addressed slots hit a `~0.42` multi-cue binding ceiling even at `D=2` and fall far short of the `2.0×` gate. Per the locked Kill Criterion, **P2 Memory Organ line is closed** (`FUTURE-WORK.md` §2 P2); proceed to **P3 (`ITER18` — Out-of-Grid Symbolic World / MiniGrid)**.
+
