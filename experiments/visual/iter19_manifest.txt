@@ -1,0 +1,4 @@
+# ITER19 Spot-safe campaign manifest (P4 Visual MiniGrid-DoorKey-6x6-v0 56x56x3, seeds 0..2)
+experiments/visual/iter19_vis_s0.final.json|experiments/visual/run_iter19.py --seed 0 --device cuda
+experiments/visual/iter19_vis_s1.final.json|experiments/visual/run_iter19.py --seed 1 --device cuda
+experiments/visual/iter19_vis_s2.final.json|experiments/visual/run_iter19.py --seed 2 --device cuda
