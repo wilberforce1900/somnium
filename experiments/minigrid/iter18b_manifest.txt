@@ -1,0 +1,4 @@
+# ITER18b Spot-safe campaign manifest (MiniGrid-DoorKey-6x6-v0, d_h=256, hidden=128, 1800 cycles, seeds 0..2)
+experiments/minigrid/iter18_mg_s0_dh256.final.json|experiments/minigrid/run_iter18.py --seed 0 --cycles 1800 --d-h 256 --hidden 128 --dream-pre 200 --eval-every 60 --save-every 300 --tag-suffix _dh256 --device cuda
+experiments/minigrid/iter18_mg_s1_dh256.final.json|experiments/minigrid/run_iter18.py --seed 1 --cycles 1800 --d-h 256 --hidden 128 --dream-pre 200 --eval-every 60 --save-every 300 --tag-suffix _dh256 --device cuda
+experiments/minigrid/iter18_mg_s2_dh256.final.json|experiments/minigrid/run_iter18.py --seed 2 --cycles 1800 --d-h 256 --hidden 128 --dream-pre 200 --eval-every 60 --save-every 300 --tag-suffix _dh256 --device cuda

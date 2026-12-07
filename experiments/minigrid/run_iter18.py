@@ -271,14 +271,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cycles", type=int, default=600)
+    ap.add_argument("--d-h", type=int, default=64)
+    ap.add_argument("--hidden", type=int, default=64)
+    ap.add_argument("--dream-pre", type=int, default=200)
+    ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--save-every", type=int, default=100)
     ap.add_argument("--tag-suffix", default="")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
     dev = (torch.device(a.device) if a.device != "auto"
            else torch.device("cuda" if torch.cuda.is_available() else "cpu"))
-    run_iter18(a.seed, dev, cycles=a.cycles, save_every=a.save_every,
-               tag_suffix=a.tag_suffix)
+    run_iter18(
+        a.seed, dev, cycles=a.cycles, d_h=a.d_h, hidden=a.hidden,
+        dream_pre=a.dream_pre, eval_every=a.eval_every,
+        save_every=a.save_every, tag_suffix=a.tag_suffix,
+    )
 
 
 if __name__ == "__main__":
