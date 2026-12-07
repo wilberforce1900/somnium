@@ -240,7 +240,7 @@ def run_iter19(
     start_cyc = 1
     curve: list[dict] = []
     if ckpt_p.exists():
-        ck = torch.load(ckpt_p, map_location="cpu")
+        ck = torch.load(ckpt_p, map_location="cpu", weights_only=False)
         som_wake.load_state_dict(ck["som_wake"])
         som_dream.load_state_dict(ck["som_dream"])
         ar_cnn.load_state_dict(ck["ar_cnn"])
