@@ -50,4 +50,22 @@
 
 ## 负结果登记 (Negative Result Registry)
 
-- `results/registry.md` row: *(to be filled after execution)*
+- `results/registry.md` row: `2026-12-07 | ITER18 minigrid-doorkey` (`full·cuda/minigrid`).
+
+---
+
+## §-R 裁决 (2026-12-07, 3/3 runs on `ai-somnium-trainer` `us-west4-c` L4 Spot)
+
+**Verdict: KILL / CLOSED (Stage 1 Learnability `L1` FAILED 0/3 → World-Family Boundary Recorded)**
+
+| Seed | `r2_wake_end` | `r2_dream_end` | `r2_copy` | `learn_margin` (`wake - copy`) | `cyc_wake / cyc_dream` (`τ=80%`) | `eff` | `delta_end` (`dream - wake`) |
+|---|---|---|---|---|---|---|---|
+| **0** | 0.1132 | −0.0628 | 0.2079 | −0.0947 | 580 / None | None | −0.1760 |
+| **1** | 0.0013 | 0.3511 | 0.3386 | −0.3373 | 580 / 200 | 2.9000× | +0.3498 |
+| **2** | 0.0270 | 0.1067 | 0.2375 | −0.2105 | 520 / 300 | 1.7333× | +0.0797 |
+| **Mean** | **0.0472** | **0.1317** | **0.2613** | **−0.2142** | — | — | **+0.0845** |
+
+- **Stage 1 (`L1`: `r2_wake_end >= 0.50` ∧ `learn_margin >= 0.10` on 3/3 seeds)**: **FAILED 0/3**. At `d_h=64, hidden=64, 600 cycles`, `wake_only` remained below persistent frame-copy (`0.2613`) on all 3 seeds (`s0` climbed from `−1.15` to `+0.11`, still unconverged).
+- **Stage 2 (`G1/G2`)**: Gated out by `L1` failure (descriptive note: `dream_first` reached positive `r2` on `s1`/`s2` faster than `wake_only` and finished `+0.0845` higher on average, though still well below `0.50`).
+- **Conclusion**: Per the locked Kill Criterion (`FUTURE-WORK.md` §2 P3: *"3 seeds 学不会 → 记录'结论的 world-family 边界'，不硬推"*), **P3 MiniGrid line is closed at `d_h=64 / 600cyc`** and **do not escalate to P4/P5**.
+
