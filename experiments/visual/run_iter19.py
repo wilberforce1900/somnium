@@ -194,6 +194,9 @@ def run_iter19(
     save_every: int = 200,
     eval_episodes: int = 20,
     buf_capacity: int = 200,
+    lam_dec: float = 0.5,
+    cell_kind: str = "linear",
+    latent_imagine: bool = False,
     tag_suffix: str = "",
 ) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -205,11 +208,11 @@ def run_iter19(
     np.random.seed(seed)
     som_wake = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=0.5, norm_kind="ln_post",
+        lam_rew=1.0, lam_dec=lam_dec, cell_kind=cell_kind, norm_kind="ln_post",
     ).to(device)
     som_dream = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=0.5, norm_kind="ln_post",
+        lam_rew=1.0, lam_dec=lam_dec, cell_kind=cell_kind, norm_kind="ln_post",
     ).to(device)
     som_dream.load_state_dict(copy.deepcopy(som_wake.state_dict()))
 
@@ -234,6 +237,7 @@ def run_iter19(
         rehearsal=False,
         batch=batch,
         t_win=t_win,
+        latent_imagine=latent_imagine,
     )
     sched = DreamScheduler(som_dream, buf, cfg=dcfg, rng=dream_rng)
 
@@ -339,6 +343,9 @@ def run_iter19(
         "d_ar": d_ar,
         "cycles": cycles,
         "dream_pre": dream_pre,
+        "lam_dec": lam_dec,
+        "cell_kind": cell_kind,
+        "latent_imagine": latent_imagine,
         "params_som": count_params(som_wake),
         "params_ar": count_params(ar_cnn),
         "r2_copy_k1": last["r2_copy_k1"],
@@ -374,6 +381,9 @@ def main() -> None:
     ap.add_argument("--dream-pre", type=int, default=200)
     ap.add_argument("--eval-every", type=int, default=40)
     ap.add_argument("--save-every", type=int, default=200)
+    ap.add_argument("--lam-dec", type=float, default=0.5)
+    ap.add_argument("--cell-kind", default="linear")
+    ap.add_argument("--latent-imagine", action="store_true")
     ap.add_argument("--tag-suffix", default="")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
@@ -390,6 +400,9 @@ def main() -> None:
         dream_pre=a.dream_pre,
         eval_every=a.eval_every,
         save_every=a.save_every,
+        lam_dec=a.lam_dec,
+        cell_kind=a.cell_kind,
+        latent_imagine=a.latent_imagine,
         tag_suffix=a.tag_suffix,
     )
 

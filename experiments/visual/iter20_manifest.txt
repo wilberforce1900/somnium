@@ -1,0 +1,4 @@
+# ITER20 Spot-safe campaign manifest (P4b Visual MiniGrid gated + lam_dec=20 + latent_imagine, seeds 0..2)
+experiments/visual/iter19_vis_s0_v2.final.json|experiments/visual/run_iter19.py --seed 0 --lam-dec 20.0 --cell-kind gated --latent-imagine --tag-suffix _v2 --device cuda
+experiments/visual/iter19_vis_s1_v2.final.json|experiments/visual/run_iter19.py --seed 1 --lam-dec 20.0 --cell-kind gated --latent-imagine --tag-suffix _v2 --device cuda
+experiments/visual/iter19_vis_s2_v2.final.json|experiments/visual/run_iter19.py --seed 2 --lam-dec 20.0 --cell-kind gated --latent-imagine --tag-suffix _v2 --device cuda

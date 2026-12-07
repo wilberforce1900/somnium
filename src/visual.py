@@ -76,6 +76,7 @@ class VisualWorldModel(WorldModel):
         img_size: int = 56,
         lam_rew: float = 1.0,
         lam_dec: float = 0.5,
+        cell_kind: str = "linear",
         norm_kind: str = "ln_post",
     ) -> None:
         super().__init__(
@@ -85,6 +86,7 @@ class VisualWorldModel(WorldModel):
             hidden=16,
             lam_rew=lam_rew,
             lam_dec=lam_dec,
+            cell_kind=cell_kind,
             norm_kind=norm_kind,
         )
         self.d_obs = c_in * img_size * img_size
@@ -174,7 +176,7 @@ def match_ar_width(
     target = count_params(som_model)
     best_d = 256
     best_diff = float("inf")
-    for d_ar in range(32, 385, 4):
+    for d_ar in range(32, 449, 4):
         ar = VisualARBaseline(n_actions=n_actions, d_ar=d_ar, c_in=c_in, img_size=img_size)
         diff = abs(count_params(ar) - target)
         if diff < best_diff:

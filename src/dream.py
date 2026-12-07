@@ -50,6 +50,7 @@ class DreamConfig:
     t_win: int = 8
     imagine_len: int = 8
     read_replay: bool = False  # 读梦 v2：巩固回放按覆盖逆权重偏置（盲区过采样）
+    latent_imagine: bool = False  # 潜空间想象：跳过 encoder（视觉线保护编码器）
 
 
 class EpisodeBuffer:
@@ -293,10 +294,14 @@ class DreamScheduler:
         hs = []
         alpha_sum = 0.0
         for t in range(L):
-            pseudo = (self.coverage.pseudo_obs(B).to(h.device) if self.coverage is not None
-                      else torch.randn(B, m.d_obs, device=h.device) * c.pseudo_scale)
             acts = torch.randint(0, m.n_actions, (B,))
-            h, a = m.rollout_step(h, pseudo, acts)
+            if c.latent_imagine and self.coverage is None:
+                z = torch.randn(B, m.substrate.d_h, device=h.device) * c.pseudo_scale
+                h, a = m.rollout_step_latent(h, z, acts)
+            else:
+                pseudo = (self.coverage.pseudo_obs(B).to(h.device) if self.coverage is not None
+                          else torch.randn(B, m.d_obs, device=h.device) * c.pseudo_scale)
+                h, a = m.rollout_step(h, pseudo, acts)
             hs.append(h)
             alpha_sum += float(a.mean().detach())
         h_last = hs[-1]

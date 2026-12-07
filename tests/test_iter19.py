@@ -73,3 +73,33 @@ def test_iter19_smoke_and_resume(tmp_path, monkeypatch):
     assert res1["cycles"] == 2
     assert len(res1["curve"]) == 2
     assert abs(res1["params_ar"] - res1["params_som"]) / res1["params_som"] <= 0.05
+
+
+def test_visual_gated_and_latent_imagine_preserves_encoder():
+    som = VisualWorldModel(
+        n_actions=7, d_h=128, c_in=3, img_size=56, lam_dec=20.0, cell_kind="gated"
+    )
+    d_ar = match_ar_width(som, c_in=3, img_size=56, n_actions=7)
+    ar = VisualARBaseline(n_actions=7, d_ar=d_ar, c_in=3, img_size=56)
+    rel = abs(count_params(ar) - count_params(som)) / count_params(som)
+    assert rel <= 0.03
+
+    buf = EpisodeBuffer(capacity=10)
+    sched = DreamScheduler(
+        som,
+        buf,
+        cfg=DreamConfig(
+            imagination=True,
+            consolidation=False,
+            reverse_learning=False,
+            rehearsal=False,
+            batch=4,
+            t_win=4,
+            latent_imagine=True,
+        ),
+    )
+    som.zero_grad()
+    loss, _ = sched.imagine_loss()
+    loss.backward()
+    assert all(p.grad is None for p in som.encoder.parameters())
+    assert any(p.grad is not None for p in som.substrate.parameters())

@@ -99,6 +99,16 @@ class WorldModel(nn.Module):
             s = self.yin.relax(s, self.extra_relax)
         return s.h, a
 
+    def rollout_step_latent(self, h: torch.Tensor, z: torch.Tensor, action: torch.Tensor):
+        """Latent-space rollout step bypassing encoder (ITER20 latent_imagine)."""
+        dev = next(self.substrate.cell.parameters()).device
+        z = z.to(dev)
+        a = F.one_hot(action.to(dev).long(), self.n_actions).to(z.dtype)
+        s, alpha = self.taiji.mixed_step(LatentState(h), torch.cat([z, a], dim=-1))
+        if self.extra_relax > 0:
+            s = self.yin.relax(s, self.extra_relax)
+        return s.h, alpha
+
     def predict_reward(self, h: torch.Tensor) -> torch.Tensor:
         return self.reward_head(h).squeeze(-1)
 
