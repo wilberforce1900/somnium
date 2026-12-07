@@ -76,7 +76,7 @@ class VisualWorldModel(WorldModel):
         img_size: int = 56,
         lam_rew: float = 1.0,
         lam_dec: float = 0.5,
-        norm_kind: str = "layernorm",
+        norm_kind: str = "ln_post",
     ) -> None:
         super().__init__(
             d_obs=1,

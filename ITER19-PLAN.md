@@ -7,7 +7,7 @@
 ## 2. 预注册配置
 - **环境**: `MiniGrid-DoorKey-6x6-v0` + `RGBImgPartialObsWrapper(tile_size=8)` (`56×56×3`, `d_obs=9408`, `n_actions=7`)
 - **三臂锁步对照**（同 seed 同 episode 流、同醒期窗抽样）：
-  1. `som_wake`: `VisualWorldModel(d_h=256, lam_rew=1.0, lam_dec=0.5, norm_kind="layernorm")`
+  1. `som_wake`: `VisualWorldModel(d_h=256, lam_rew=1.0, lam_dec=0.5, norm_kind="ln_post")`
   2. `som_dream`: 同构同初值 `VisualWorldModel`，醒前先跑 `dream_pre=200` 批内生 `DreamScheduler` (`imagination=True`)
   3. `ar_cnn`: `VisualARBaseline` (`d_ar` 自动匹配 `som_wake` 参数量，偏差 `<= 3%`)
 - **训练**: `cycles=800`, `episodes_per_cycle=4`, `horizon=64`, `wake_batches=8`, `batch=32`, `t_win=8`, `lr=1e-3`, `clip=1.0`, `eval_every=40`, `save_every=200`, `eval_episodes=20`, `buf_capacity=200`

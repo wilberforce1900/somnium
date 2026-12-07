@@ -205,11 +205,11 @@ def run_iter19(
     np.random.seed(seed)
     som_wake = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=0.5, norm_kind="layernorm",
+        lam_rew=1.0, lam_dec=0.5, norm_kind="ln_post",
     ).to(device)
     som_dream = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=0.5, norm_kind="layernorm",
+        lam_rew=1.0, lam_dec=0.5, norm_kind="ln_post",
     ).to(device)
     som_dream.load_state_dict(copy.deepcopy(som_wake.state_dict()))
 
