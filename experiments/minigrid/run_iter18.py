@@ -167,7 +167,7 @@ def run_iter18(
     log_rows: list[dict] = []
 
     if ckpt_path.is_file():
-        ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
+        ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         wake_model.load_state_dict(ckpt["wake_model"])
         dream_model.load_state_dict(ckpt["dream_model"])
         wake_opt.load_state_dict(ckpt["wake_opt"])
