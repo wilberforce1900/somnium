@@ -1,0 +1,20 @@
+{
+ "seed": 1,
+ "env_id": "MiniGrid-UnlockPickup-v0",
+ "d_obs": 147,
+ "n_actions": 7,
+ "d_h": 256,
+ "hidden": 128,
+ "cycles": 1800,
+ "dream_pre": 200,
+ "params_som": 290462,
+ "r2_wake_end": 0.7746,
+ "r2_dream_end": 0.7051,
+ "r2_copy": 0.3421,
+ "learn_margin": 0.4325,
+ "tau_80pct": 0.6197,
+ "cyc_wake": 780,
+ "cyc_dream": 660,
+ "eff": 1.1818,
+ "delta_end": -0.0695
+}
