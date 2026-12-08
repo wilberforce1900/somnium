@@ -142,6 +142,21 @@ def eval_k1_and_k8(
     mse_k8 = mse_k8_sum / k_open
     r2_k8 = 1.0 - mse_k8 / max(ovar_k8, 1e-8)
 
+    # Native latent-space open-loop rollout (k=k_open)
+    if hasattr(model, "rollout_step_latent"):
+        h_lat = _spawn_h(model, obs.shape[0], device)
+        h_lat, _ = model.rollout_step(h_lat, obs[:, 0], act[:, 0])
+        mse_k8_lat_sum = float(F.mse_loss(model.decode_obs(h_lat), obs_next[:, 0]))
+        for t in range(1, k_open):
+            h_lat, _ = model.rollout_step_latent(h_lat, h_lat, act[:, t])
+            mse_k8_lat_sum += float(F.mse_loss(model.decode_obs(h_lat), obs_next[:, t]))
+        mse_k8_lat = mse_k8_lat_sum / k_open
+        r2_k8_lat = 1.0 - mse_k8_lat / max(ovar_k8, 1e-8)
+        comp_lat = mse_k8_lat / max(mse_k1, 1e-8)
+    else:
+        r2_k8_lat = r2_k8
+        comp_lat = mse_k8 / max(mse_k1, 1e-8)
+
     # Frame-copy baselines
     mse_copy_k1 = float(F.mse_loss(obs, obs_next))
     r2_copy_k1 = 1.0 - mse_copy_k1 / max(ovar_k1, 1e-8)
@@ -156,6 +171,8 @@ def eval_k1_and_k8(
         "r2_k8": r2_k8,
         "mse_k8": mse_k8,
         "comp": mse_k8 / max(mse_k1, 1e-8),
+        "r2_k8_lat": r2_k8_lat,
+        "comp_lat": comp_lat,
         "r2_copy_k1": r2_copy_k1,
         "r2_copy_k8": r2_copy_k8,
     }
@@ -195,8 +212,10 @@ def run_iter19(
     eval_episodes: int = 20,
     buf_capacity: int = 200,
     lam_dec: float = 0.5,
+    lam_ol: float = 0.0,
     cell_kind: str = "linear",
     latent_imagine: bool = False,
+    early_eval_every: int = 0,
     tag_suffix: str = "",
 ) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -208,11 +227,11 @@ def run_iter19(
     np.random.seed(seed)
     som_wake = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=lam_dec, cell_kind=cell_kind, norm_kind="ln_post",
+        lam_rew=1.0, lam_dec=lam_dec, lam_ol=lam_ol, cell_kind=cell_kind, norm_kind="ln_post",
     ).to(device)
     som_dream = VisualWorldModel(
         n_actions=N_ACTIONS, d_h=d_h, c_in=C_IN, img_size=IMG_SIZE,
-        lam_rew=1.0, lam_dec=lam_dec, cell_kind=cell_kind, norm_kind="ln_post",
+        lam_rew=1.0, lam_dec=lam_dec, lam_ol=lam_ol, cell_kind=cell_kind, norm_kind="ln_post",
     ).to(device)
     som_dream.load_state_dict(copy.deepcopy(som_wake.state_dict()))
 
@@ -276,7 +295,12 @@ def run_iter19(
                 _wake_step(som_dream, opt_dream, b, clip)
                 _wake_step(ar_cnn, opt_ar, b, clip)
 
-            if cyc % eval_every == 0 or cyc == cycles:
+            do_eval = (
+                (early_eval_every > 0 and cyc <= 120 and cyc % early_eval_every == 0)
+                or (cyc % eval_every == 0)
+                or (cyc == cycles)
+            )
+            if do_eval:
                 ew = eval_k1_and_k8(som_wake, eval_buf, device, k_open=t_win, batch=batch)
                 ed = eval_k1_and_k8(som_dream, eval_buf, device, k_open=t_win, batch=batch)
                 ea = eval_k1_and_k8(ar_cnn, eval_buf, device, k_open=t_win, batch=batch)
@@ -288,9 +312,13 @@ def run_iter19(
                     "r2_k8_wake": round(ew["r2_k8"], 4),
                     "r2_k8_dream": round(ed["r2_k8"], 4),
                     "r2_k8_ar": round(ea["r2_k8"], 4),
+                    "r2_k8_lat_wake": round(ew["r2_k8_lat"], 4),
+                    "r2_k8_lat_dream": round(ed["r2_k8_lat"], 4),
                     "comp_wake": round(ew["comp"], 3),
                     "comp_dream": round(ed["comp"], 3),
                     "comp_ar": round(ea["comp"], 3),
+                    "comp_lat_wake": round(ew["comp_lat"], 3),
+                    "comp_lat_dream": round(ed["comp_lat"], 3),
                     "r2_copy_k1": round(ew["r2_copy_k1"], 4),
                     "r2_copy_k8": round(ew["r2_copy_k8"], 4),
                 }
@@ -298,8 +326,8 @@ def run_iter19(
                 print(
                     f"[iter19 s{seed}] c{cyc}/{cycles} "
                     f"k1(w={row['r2_k1_wake']:.4f} d={row['r2_k1_dream']:.4f} ar={row['r2_k1_ar']:.4f} copy={row['r2_copy_k1']:.4f}) "
-                    f"k8(d={row['r2_k8_dream']:.4f} ar={row['r2_k8_ar']:.4f}) "
-                    f"comp(d={row['comp_dream']:.2f} ar={row['comp_ar']:.2f})",
+                    f"k8(d={row['r2_k8_dream']:.4f} lat={row['r2_k8_lat_dream']:.4f} ar={row['r2_k8_ar']:.4f}) "
+                    f"comp(d={row['comp_dream']:.2f} lat={row['comp_lat_dream']:.2f} ar={row['comp_ar']:.2f})",
                     flush=True,
                 )
 
@@ -344,6 +372,7 @@ def run_iter19(
         "cycles": cycles,
         "dream_pre": dream_pre,
         "lam_dec": lam_dec,
+        "lam_ol": lam_ol,
         "cell_kind": cell_kind,
         "latent_imagine": latent_imagine,
         "params_som": count_params(som_wake),
@@ -356,9 +385,13 @@ def run_iter19(
         "r2_k8_som_wake": last["r2_k8_wake"],
         "r2_k8_som_dream": last["r2_k8_dream"],
         "r2_k8_ar": last["r2_k8_ar"],
+        "r2_k8_lat_som_wake": last["r2_k8_lat_wake"],
+        "r2_k8_lat_som_dream": last["r2_k8_lat_dream"],
         "comp_som_wake": last["comp_wake"],
         "comp_som_dream": last["comp_dream"],
         "comp_ar": last["comp_ar"],
+        "comp_lat_som_wake": last["comp_lat_wake"],
+        "comp_lat_som_dream": last["comp_lat_dream"],
         "tau_80pct": round(tau_80, 4),
         "cyc_wake": cyc_wake,
         "cyc_dream": cyc_dream,
@@ -382,8 +415,10 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=40)
     ap.add_argument("--save-every", type=int, default=200)
     ap.add_argument("--lam-dec", type=float, default=0.5)
+    ap.add_argument("--lam-ol", type=float, default=0.0)
     ap.add_argument("--cell-kind", default="linear")
     ap.add_argument("--latent-imagine", action="store_true")
+    ap.add_argument("--early-eval-every", type=int, default=0)
     ap.add_argument("--tag-suffix", default="")
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
@@ -401,8 +436,10 @@ def main() -> None:
         eval_every=a.eval_every,
         save_every=a.save_every,
         lam_dec=a.lam_dec,
+        lam_ol=a.lam_ol,
         cell_kind=a.cell_kind,
         latent_imagine=a.latent_imagine,
+        early_eval_every=a.early_eval_every,
         tag_suffix=a.tag_suffix,
     )
 

@@ -103,3 +103,29 @@ def test_visual_gated_and_latent_imagine_preserves_encoder():
     loss.backward()
     assert all(p.grad is None for p in som.encoder.parameters())
     assert any(p.grad is not None for p in som.substrate.parameters())
+
+
+def test_visual_lam_ol_and_latent_eval():
+    import experiments.visual.run_iter19 as r19
+
+    som = VisualWorldModel(
+        n_actions=7, d_h=64, c_in=3, img_size=56, lam_dec=20.0, lam_ol=0.3, cell_kind="gated"
+    )
+    obs = torch.rand(2, 4, som.d_obs)
+    act = torch.randint(0, 7, (2, 4))
+    obs_next = torch.rand(2, 4, som.d_obs)
+    rew = torch.zeros(2, 4)
+    loss, parts = som.loss_on_batch(obs, act, obs_next, rew)
+    assert loss.isfinite()
+    assert "ol" in parts and parts["ol"] >= 0.0
+
+    buf = EpisodeBuffer(capacity=8)
+    for _ in range(4):
+        buf.add_episode(
+            torch.rand(6, som.d_obs),
+            torch.randint(0, 7, (5,)),
+            torch.zeros(5),
+            torch.zeros(5, dtype=torch.bool),
+        )
+    ev = r19.eval_k1_and_k8(som, buf, torch.device("cpu"), k_open=4, batch=2)
+    assert "r2_k8_lat" in ev and torch.isfinite(torch.tensor(ev["r2_k8_lat"]))

@@ -76,6 +76,7 @@ class VisualWorldModel(WorldModel):
         img_size: int = 56,
         lam_rew: float = 1.0,
         lam_dec: float = 0.5,
+        lam_ol: float = 0.0,
         cell_kind: str = "linear",
         norm_kind: str = "ln_post",
     ) -> None:
@@ -92,8 +93,37 @@ class VisualWorldModel(WorldModel):
         self.d_obs = c_in * img_size * img_size
         self.c_in = c_in
         self.img_size = img_size
+        self.lam_ol = float(lam_ol)
         self.encoder = ConvEncoder(d_h=d_h, c_in=c_in, img_size=img_size)
         self.obs_head = ConvDecoder(d_h=d_h, c_out=c_in, img_size=img_size)
+
+    def loss_on_batch(
+        self,
+        obs: torch.Tensor,
+        act: torch.Tensor,
+        obs_next: torch.Tensor,
+        rew: torch.Tensor,
+        input_noise: float = 0.0,
+    ):
+        loss, parts = super().loss_on_batch(obs, act, obs_next, rew, input_noise=input_noise)
+        if self.lam_ol > 0.0 and obs.shape[1] >= 2:
+            dev = next(self.substrate.cell.parameters()).device
+            obs_d = obs.to(dev)
+            act_d = act.to(dev)
+            obs_next_d = obs_next.to(dev)
+            B, T, _ = obs_d.shape
+            h = self.substrate.spawn(B).h
+            h, _ = self.rollout_step(h, obs_d[:, 0], act_d[:, 0])
+            l_ol_jepa = obs_d.new_tensor(0.0)
+            l_ol_dec = obs_d.new_tensor(0.0)
+            for t in range(1, T):
+                h, _ = self.rollout_step_latent(h, h, act_d[:, t])
+                l_ol_jepa = l_ol_jepa + F.mse_loss(h, self.embed(obs_next_d[:, t]).detach())
+                l_ol_dec = l_ol_dec + F.mse_loss(self.decode_obs(h), obs_next_d[:, t])
+            l_ol = (l_ol_jepa + self.lam_dec * l_ol_dec) / (T - 1)
+            loss = loss + self.lam_ol * l_ol
+            parts["ol"] = float(l_ol.detach())
+        return loss, parts
 
 
 class VisualARBaseline(nn.Module):
