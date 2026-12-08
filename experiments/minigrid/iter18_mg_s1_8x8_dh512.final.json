@@ -1,0 +1,20 @@
+{
+ "seed": 1,
+ "env_id": "MiniGrid-DoorKey-8x8-v0",
+ "d_obs": 147,
+ "n_actions": 7,
+ "d_h": 512,
+ "hidden": 256,
+ "cycles": 1800,
+ "dream_pre": 200,
+ "params_som": 1039518,
+ "r2_wake_end": 0.6157,
+ "r2_dream_end": 0.6061,
+ "r2_copy": 0.4025,
+ "learn_margin": 0.2132,
+ "tau_80pct": 0.4926,
+ "cyc_wake": 780,
+ "cyc_dream": 540,
+ "eff": 1.4444,
+ "delta_end": -0.0096
+}
