@@ -69,11 +69,12 @@ def collect_minigrid_episode(env, horizon: int, rng: random.Random):
     )
 
 
-def build_eval_buffer(seed: int, n_ep: int = 20, horizon: int = 128) -> EpisodeBuffer:
+def build_eval_buffer(seed: int, n_ep: int = 20, horizon: int = 128,
+                      env_id: str = ENV_ID) -> EpisodeBuffer:
     import gymnasium as gym
     import minigrid  # noqa: F401
 
-    env = gym.make(ENV_ID)
+    env = gym.make(env_id)
     rng = random.Random(seed + 999)
     ebuf = EpisodeBuffer(capacity=n_ep + 10)
     for _ in range(n_ep):
@@ -137,6 +138,7 @@ def run_iter18(
     save_every: int = 100,
     eval_episodes: int = 20,
     tag_suffix: str = "",
+    env_id: str = ENV_ID,
 ) -> dict:
     import gymnasium as gym
     import minigrid  # noqa: F401
@@ -145,9 +147,9 @@ def run_iter18(
     random.seed(seed)
     np.random.seed(seed)
 
-    env = gym.make(ENV_ID)
+    env = gym.make(env_id)
     col_rng = random.Random(seed)
-    ebuf = build_eval_buffer(seed, n_ep=eval_episodes, horizon=horizon)
+    ebuf = build_eval_buffer(seed, n_ep=eval_episodes, horizon=horizon, env_id=env_id)
 
     wake_model = WorldModel(
         d_obs=D_OBS, n_actions=N_ACTIONS, d_h=d_h, hidden=hidden, norm_kind="ln_post"
@@ -237,7 +239,7 @@ def run_iter18(
 
     rec = {
         "seed": seed,
-        "env_id": ENV_ID,
+        "env_id": env_id,
         "d_obs": D_OBS,
         "n_actions": N_ACTIONS,
         "d_h": d_h,
@@ -277,6 +279,7 @@ def main() -> None:
     ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--save-every", type=int, default=100)
     ap.add_argument("--tag-suffix", default="")
+    ap.add_argument("--env-id", default=ENV_ID)
     ap.add_argument("--device", default="auto")
     a = ap.parse_args()
     dev = (torch.device(a.device) if a.device != "auto"
@@ -284,7 +287,7 @@ def main() -> None:
     run_iter18(
         a.seed, dev, cycles=a.cycles, d_h=a.d_h, hidden=a.hidden,
         dream_pre=a.dream_pre, eval_every=a.eval_every,
-        save_every=a.save_every, tag_suffix=a.tag_suffix,
+        save_every=a.save_every, tag_suffix=a.tag_suffix, env_id=a.env_id,
     )
 
 
