@@ -33,7 +33,7 @@
 
 **Somnium: A Recurrent World Model that Learns to Dream Before It Wakes** · Xiaoming (Will) Wang
 
-📄 [PDF v1.5](paper/somnium-paper-v1.5.pdf) · [LaTeX 源码](paper/main.tex) · [参考文献](paper/refs.bib) · [模型卡](MODEL-CARD.md) · [Zenodo 记录](https://zenodo.org/records/23479114)
+📄 [PDF v1.6 草稿](paper/somnium-paper-v1.6.pdf) · [PDF v1.5](paper/somnium-paper-v1.5.pdf) · [LaTeX 源码](paper/main.tex) · [参考文献](paper/refs.bib) · [模型卡](MODEL-CARD.md) · [Zenodo 记录](https://zenodo.org/records/23479114)
 
 **Cite as:** Wang, X. (2026). *Somnium: A Recurrent World Model that Learns to Dream Before It Wakes*. Zenodo. [DOI 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219)（概念 DOI，始终指向最新版；最新 **v1.5 终版** DOI [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114)；v1.4 版本 DOI [10.5281/zenodo.23419489](https://doi.org/10.5281/zenodo.23419489)；v1.3 版本 DOI [10.5281/zenodo.23360320](https://doi.org/10.5281/zenodo.23360320)；v1.2 版本 DOI [10.5281/zenodo.23333007](https://doi.org/10.5281/zenodo.23333007)）
 > 版本 PDF 说明：v1.5 首页印刷 v1.5 版本 DOI；v1.1–v1.4 首页的 DOI 字样指向 v1.0 记录，引用旧版本时请使用上列对应版本 DOI。
@@ -88,7 +88,7 @@ P2 `SlotMemory` (`ITER17`) achieves only `1.17×` `D=64` recall vs the `2.0×` g
 P3/P5 out-of-grid MiniGrid (`DoorKey-6x6/8x8`, `UnlockPickup`) passes learnability `3/3` at `d_h=256, 1800` cycles, revealing a conditional dream speedup (`~1.33–1.34×`) that emerges only when wake faces a cold-start or difficulty bottleneck (`UnlockPickup ~1.00×`);
 P4 `56×56` RGB vision (`ITER19–21`) cures dream negative transfer via `latent_imagine` (`-8.33 → +0.67 pp`) and closes `k=1` to `0.96` vs AR `0.98`, while `k=8` (`0.84` vs `0.93`) closes the visual line at its measured boundary. See [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md).
 
-Docs: [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [Post-v1.5 results (ITER16–23)](ITER16-23-SUMMARY.md) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114) ·
+Docs: [Paper v1.6 draft (PDF)](paper/somnium-paper-v1.6.pdf) · [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [Post-v1.5 results (ITER16–23)](ITER16-23-SUMMARY.md) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114) ·
 [MODEL-INTRO](MODEL-INTRO.md) ·
 [PRINCIPLES](PRINCIPLES.md) · [ROADMAP/experiment history](ROADMAP.md) ·
 [MODEL-NAME](MODEL-NAME.md) · [PHASE1](PHASE1.md) ·

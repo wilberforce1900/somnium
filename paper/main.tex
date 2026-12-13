@@ -224,6 +224,7 @@ After releasing v1.5, we ran eight pre-registered 3-seed GPU campaigns (ITER16--
 \caption{Post-v1.5 pre-registered campaigns (ITER16--23, 3 seeds each, NVIDIA L4). Positive and negative outcomes are reported uniformly against pre-registered gates.}
 \label{tab:postv15}
 \small
+\begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Axis & Iterations & Outcome & Key 3-seed quantitative result \\
@@ -235,6 +236,7 @@ P3/P5 MiniGrid symbolic & 18, 18b, 22, 23 & Pass (bounded) & $d_h{=}64$ fails ($
 P4 RGB vision ($56{\times}56$) & 19, 20, 21 & Closed & \texttt{latent\_imagine} cures $-8.33 \rightarrow +0.67$\,pp; $k{=}1$ $0.961$ vs.\ $0.983$; $k{=}8$ $0.841$ vs.\ $0.930$ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \textbf{P1 (open-loop Pareto trade-off) and P2 (slot memory).} Scheduled sampling (\texttt{p\_self} $0 \rightarrow 1$, ITER16) and dual-loss mixing ($0.5 L_{\mathrm{tf}} + 0.5 L_{\mathrm{rollout}}$, ITER16b) cut $k{=}16$ compounding from $4.4$--$6.9\times$ to $1.42\times$ and $1.73\times$ and lift $k{=}16$ $R^2$ by $+37.33$ and $+17.44$\,pp, respectively, but both degrade $k{=}1$ accuracy by $-23.43$ and $-26.62$\,pp (crossing the $-2$\,pp kill gate on $3/3$ seeds). On P2, equipping \som{} with a parameter-matched \texttt{SlotMemory} ($K{=}16, d_m{=}32$ vs.\ $d_h{=}92$, $+0.3\%$ params) teaches cue-selective write gates ($0.41$ on cues vs.\ $0.12$ elsewhere) without hurting short-delay recall ($D{=}2$: $+0.68$\,pp mean), but hits a binding ceiling at $D{=}64$ ($1.17\times$ baseline, $+5.81$\,pp vs.\ the $2.0\times$ gate, $0/3$). Both sub-lines are closed as registered negatives.
