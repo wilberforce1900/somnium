@@ -26,6 +26,7 @@
 与 16 步开环（−51/−82pp）全胜，本尺度外基线问题全面关闭（注册残迹=误差复合更慢
 4.4-4.9× vs 5.8-6.8×）；防遗忘（梦不护旧/回放护旧）与校准终局（噪声下有余量、
 读梦不修）入册；夜一事实序列勘误（健康生长实至 729、失稳在 729）+参数公式精确化。
+**v1.5 后续实验更新（2026-12，ITER16–23，论文 v1.6 草稿已更新）**：P1 开环训练（`ITER16/16b`）暴露 `k=1` 与 `k=16` 严格 Pareto 权衡（`k=16 +37.33 pp` 但 `k=1 -23.43 pp`，Kill）；P2 槽位记忆 `SlotMemory`（`ITER17`）长延迟召回仅 `1.17×`（未达 `2.0×` 门，Kill）；P3/P5 网格外 MiniGrid（`DoorKey-6x6/8x8`、`UnlockPickup`）在 `d_h=256, 1800cyc` 下全面过可学性门（`L1 3/3`），且梦加速（`~1.33–1.34×`）仅在醒臂存在冷启动/难度瓶颈时显现（`UnlockPickup` `~1.00×`）；P4 `56×56` RGB 视觉（`ITER19–21`）用 `latent_imagine` 消除梦负迁移（`-8.33→+0.67 pp`）并将 `k=1` 追至 `0.96`（vs AR `0.98`），但 `k=8`（`0.84` vs AR `0.93`）仍落后于匹配 `CNN+GRU` 基线（视觉线于边界关闭）。详见 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)。
 完整证伪史见登记表。
 
 ## 论文（Preprint）
@@ -81,7 +82,13 @@ bit-identical batches, wins both teacher-forced one-step and 16-step
 open-loop observation prediction at this scale — leaving Somnium a registered
 residue (slower error compounding) and a closed external-baseline question.
 
-Docs: [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114) ·
+**Post-v1.5 update (Dec 2026, ITER16–23; paper v1.6 LaTeX draft updated):**
+P1 open-loop rollout training (`ITER16/16b`) reveals a strict `k=1` vs `k=16` Pareto trade-off (`k=16 +37.33 pp` at the cost of `k=1 -23.43 pp`, Kill);
+P2 `SlotMemory` (`ITER17`) achieves only `1.17×` `D=64` recall vs the `2.0×` gate (Kill);
+P3/P5 out-of-grid MiniGrid (`DoorKey-6x6/8x8`, `UnlockPickup`) passes learnability `3/3` at `d_h=256, 1800` cycles, revealing a conditional dream speedup (`~1.33–1.34×`) that emerges only when wake faces a cold-start or difficulty bottleneck (`UnlockPickup ~1.00×`);
+P4 `56×56` RGB vision (`ITER19–21`) cures dream negative transfer via `latent_imagine` (`-8.33 → +0.67 pp`) and closes `k=1` to `0.96` vs AR `0.98`, while `k=8` (`0.84` vs `0.93`) closes the visual line at its measured boundary. See [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md).
+
+Docs: [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [Post-v1.5 results (ITER16–23)](ITER16-23-SUMMARY.md) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114) ·
 [MODEL-INTRO](MODEL-INTRO.md) ·
 [PRINCIPLES](PRINCIPLES.md) · [ROADMAP/experiment history](ROADMAP.md) ·
 [MODEL-NAME](MODEL-NAME.md) · [PHASE1](PHASE1.md) ·
@@ -124,6 +131,7 @@ Docs: [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [MODEL-CARD](MODEL-CAR
 git 历史经三次零残留净化（2026-10-19/20：个人标识与路径替换、旧 v1.2 源码包脱敏重建、
 备用邮箱全历史抹除；内容树哈希逐位不变）。2026-10-20 以全新对象库发布公开仓
 （旧私有仓留档），Release 源码快照指向终版。
+- **v1.5 后续（2026-12，ITER16–23）**：已完成 P0–P4 十族预注册 L4 GPU 实验（3 seeds/组，全部入 `results/registry.md` 与 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)），`paper/main.tex` 已同步更新为 v1.6 草稿。
 三大纪律：预注册阈值跑前锁定、负结果照记登记表、哲学词必须绑定机制。
 
 ## 纪律

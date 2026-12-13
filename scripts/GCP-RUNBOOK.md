@@ -13,7 +13,7 @@
 | 驱动 | Google cuda_installer.pyz 安装，nvidia-smi 验证通过 |
 | Python 环境 | `~/venvs/torch`（torch 2.14.1+cu126，CUDA 可用，L4 实测矩阵乘法通过）|
 | VM 用户 | `<USER>` |
-| 额度 | $300 至 2026-12-15；已实测覆盖 GPU 训练；注意 us-west4 费率或略高于 us-central1 |
+| 额度 | 以控制台 Billing 页为准 |
 | 额外依赖 | 只需 `pip install pytest`（torch 已装，勿重装）|
 
 ## 0.5 本机 → VM 访问桥（关键，因本机 googleapis API 域被墙、gcloud 不可用）
@@ -102,25 +102,25 @@ chmod -R a+rX ~/somnium_code ~/plateau.log`（755=可读不可写，单租户 VM
 
 | Item | Current Value |
 |---|---|
-| Project / VM | `ai-somnium-experiments` / `ai-somnium-trainer` |
+| Project / VM | `<PROJECT_ID>` / `ai-somnium-trainer` |
 | Zone | **`us-west4-c`** (migrated 2026-12-06 from `us-central1-b` after L4 stockout) |
 | Machine / GPU | **`g2-standard-4`** (4 vCPU, 16 GB RAM + 24 GB `/swapfile`) + **1× NVIDIA L4 24 GB** |
 | Provisioning | **`SPOT`** (`preemptible: true`, `instanceTerminationAction: STOP`) |
 | Disk | **160 GB** `pd-balanced` NVMe (shared with `~/ComfyUI` weights — always run `df -h /` before launching) |
 | Python Env | `~/venvs/torch` (**PyTorch `2.14.1+cu130` + `SageAttention`**) |
-| Remaining Budget | **$101.18** GCP credit expiring **2026-12-15** |
+| Remaining Budget | Check GCP Billing console |
 
 ### Start / Stop Commands (Windows PowerShell)
 
 ```powershell
 # Start VM
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances start ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances start ai-somnium-trainer --zone=us-west4-c --project=<PROJECT_ID>
 
 # Check status & external IP
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances describe ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments --format="yaml(status,networkInterfaces[0].accessConfigs[0].natIP)"
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances describe ai-somnium-trainer --zone=us-west4-c --project=<PROJECT_ID> --format="yaml(status,networkInterfaces[0].accessConfigs[0].natIP)"
 
 # Stop VM immediately when done
-& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances stop ai-somnium-trainer --zone=us-west4-c --project=ai-somnium-experiments
+& "$env:LOCALAPPDATA\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" compute instances stop ai-somnium-trainer --zone=us-west4-c --project=<PROJECT_ID>
 ```
 
 ### Spot-Safe Campaign Execution

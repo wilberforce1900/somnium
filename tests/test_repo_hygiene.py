@@ -19,12 +19,17 @@ SELF = "tests/test_repo_hygiene.py"
 BANNED_LITERALS = [
     "wills" + "macbookpro",              # macOS 机器用户名
     "wills" + "fitzgerald",              # VM 人类账号名（占位符应为 <USER_HUMAN>）
+    "ai-somnium-" + "experiments",       # GCP project ID（占位符应为 <PROJECT_ID>）
     "BEGIN OPENSSH PRIVATE" + " KEY",
     "BEGIN RSA PRIVATE" + " KEY",
 ]
 BANNED_PATTERNS = [
     (re.compile(r"34\.125\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
     (re.compile(r"136\.85\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
+    (re.compile(r"35\.189\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
+    (re.compile(r"34\.80\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
+    (re.compile(r"35\.185\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
+    (re.compile(r"34\.16\.\d{1,3}\.\d{1,3}"), "VM 历史外网 IP"),
     (re.compile(r"[\w.+-]+@(gmail|outlook|qq|163|126|hotmail)\."), "私人邮箱"),
 ]
 TEXT_EXT = {".py", ".md", ".sh", ".tex", ".bib", ".txt", ".toml", ".yml",
