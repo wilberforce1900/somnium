@@ -1,7 +1,7 @@
 # Somnium 模型卡（Model Card）
 
 > **项目**：mission_yin_yang · Somnium（晓梦）——阴阳/易经认知架构研究的世界模型载体
-> **版本**：v0.3（研究快照；论文 v1.5 终版 + v1.5 后续实验 ITER16–23，论文 v1.6 LaTeX 草稿已更新）
+> **版本**：v0.3（研究快照；论文 v1.5 终版 + v1.5 后续实验 ITER16–23，已作为论文 **v1.6** 发布：[10.5281/zenodo.25179300](https://doi.org/10.5281/zenodo.25179300)，2026-12-14）
 > **许可**：代码 MIT；论文 CC BY 4.0
 > **作者**：Xiaoming (Will) Wang（xwang755@asu.edu）
 > **写作说明**：科学工作（实验设计、代码、全部运行记录）由项目主导；文字起草
@@ -99,6 +99,6 @@ Somnium 是一个**非 Transformer 的小型循环世界模型**：单个潜态 
 ## 8. 引用
 
 Wang, X. (2026). *Somnium: A Recurrent World Model that Learns to Dream Before
-It Wakes*. Zenodo. DOI 10.5281/zenodo.23278219（概念 DOI，始终指向最新版；v1.5 版本 DOI 10.5281/zenodo.23479114；版本链见 README）。
+It Wakes*. Zenodo. DOI 10.5281/zenodo.23278219（概念 DOI，始终指向最新版；v1.6 版本 DOI 10.5281/zenodo.25179300；v1.5 版本 DOI 10.5281/zenodo.23479114；版本链见 README）。
 
 代码：github.com/wilberforce1900/somnium（Release v0.1-paper）。

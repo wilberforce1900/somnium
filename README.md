@@ -26,19 +26,19 @@
 与 16 步开环（−51/−82pp）全胜，本尺度外基线问题全面关闭（注册残迹=误差复合更慢
 4.4-4.9× vs 5.8-6.8×）；防遗忘（梦不护旧/回放护旧）与校准终局（噪声下有余量、
 读梦不修）入册；夜一事实序列勘误（健康生长实至 729、失稳在 729）+参数公式精确化。
-**v1.5 后续实验更新（2026-12，ITER16–23，论文 v1.6 草稿已更新）**：P1 开环训练（`ITER16/16b`）暴露 `k=1` 与 `k=16` 严格 Pareto 权衡（`k=16 +37.33 pp` 但 `k=1 -23.43 pp`，Kill）；P2 槽位记忆 `SlotMemory`（`ITER17`）长延迟召回仅 `1.17×`（未达 `2.0×` 门，Kill）；P3/P5 网格外 MiniGrid（`DoorKey-6x6/8x8`、`UnlockPickup`）在 `d_h=256, 1800cyc` 下全面过可学性门（`L1 3/3`），且梦加速（`~1.33–1.34×`）仅在醒臂存在冷启动/难度瓶颈时显现（`UnlockPickup` `~1.00×`）；P4 `56×56` RGB 视觉（`ITER19–21`）用 `latent_imagine` 消除梦负迁移（`-8.33→+0.67 pp`）并将 `k=1` 追至 `0.96`（vs AR `0.98`），但 `k=8`（`0.84` vs AR `0.93`）仍落后于匹配 `CNN+GRU` 基线（视觉线于边界关闭）。详见 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)。
+**v1.5 后续实验更新（2026-12，ITER16–23，已作为论文 v1.6 发布）**：P1 开环训练（`ITER16/16b`）暴露 `k=1` 与 `k=16` 严格 Pareto 权衡（`k=16 +37.33 pp` 但 `k=1 -23.43 pp`，Kill）；P2 槽位记忆 `SlotMemory`（`ITER17`）长延迟召回仅 `1.17×`（未达 `2.0×` 门，Kill）；P3/P5 网格外 MiniGrid（`DoorKey-6x6/8x8`、`UnlockPickup`）在 `d_h=256, 1800cyc` 下全面过可学性门（`L1 3/3`），且梦加速（`~1.33–1.34×`）仅在醒臂存在冷启动/难度瓶颈时显现（`UnlockPickup` `~1.00×`）；P4 `56×56` RGB 视觉（`ITER19–21`）用 `latent_imagine` 消除梦负迁移（`-8.33→+0.67 pp`）并将 `k=1` 追至 `0.96`（vs AR `0.98`），但 `k=8`（`0.84` vs AR `0.93`）仍落后于匹配 `CNN+GRU` 基线（视觉线于边界关闭）。详见 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)。
 完整证伪史见登记表。
 
 ## 论文（Preprint）
 
 **Somnium: A Recurrent World Model that Learns to Dream Before It Wakes** · Xiaoming (Will) Wang
 
-📄 [PDF v1.6 草稿](paper/somnium-paper-v1.6.pdf) · [PDF v1.5](paper/somnium-paper-v1.5.pdf) · [LaTeX 源码](paper/main.tex) · [参考文献](paper/refs.bib) · [模型卡](MODEL-CARD.md) · [Zenodo 记录](https://zenodo.org/records/23479114)
+📄 **[PDF v1.6](paper/somnium-paper-v1.6.pdf)**（最新，2026-12-14 发布）· [PDF v1.5](paper/somnium-paper-v1.5.pdf) · [LaTeX 源码](paper/main.tex) · [参考文献](paper/refs.bib) · [模型卡](MODEL-CARD.md) · [Zenodo 记录](https://zenodo.org/records/25179300)
 
-**Cite as:** Wang, X. (2026). *Somnium: A Recurrent World Model that Learns to Dream Before It Wakes*. Zenodo. [DOI 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219)（概念 DOI，始终指向最新版；最新 **v1.5 终版** DOI [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114)；v1.4 版本 DOI [10.5281/zenodo.23419489](https://doi.org/10.5281/zenodo.23419489)；v1.3 版本 DOI [10.5281/zenodo.23360320](https://doi.org/10.5281/zenodo.23360320)；v1.2 版本 DOI [10.5281/zenodo.23333007](https://doi.org/10.5281/zenodo.23333007)）
-> 版本 PDF 说明：v1.5 首页印刷 v1.5 版本 DOI；v1.1–v1.4 首页的 DOI 字样指向 v1.0 记录，引用旧版本时请使用上列对应版本 DOI。
+**Cite as:** Wang, X. (2026). *Somnium: A Recurrent World Model that Learns to Dream Before It Wakes*. Zenodo. [DOI 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219)（概念 DOI，始终指向最新版；最新 **v1.6** DOI [10.5281/zenodo.25179300](https://doi.org/10.5281/zenodo.25179300)；v1.5 版本 DOI [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114)；v1.4 版本 DOI [10.5281/zenodo.23419489](https://doi.org/10.5281/zenodo.23419489)；v1.3 版本 DOI [10.5281/zenodo.23360320](https://doi.org/10.5281/zenodo.23360320)；v1.2 版本 DOI [10.5281/zenodo.23333007](https://doi.org/10.5281/zenodo.23333007)）
+> 版本 PDF 说明：v1.5 与 v1.6 首页印刷各自版本 DOI；v1.1–v1.4 首页的 DOI 字样指向 v1.0 记录，引用旧版本时请使用上列对应版本 DOI。
 
-> 13 页完整研究报告（v1.5 终版）：预注册协议、五个独立复现的梦增益、容量边界三线证据、
+> 14 页完整研究报告（v1.6）：v1.5 的全部内容 + ITER16–23 的开环/记忆/MiniGrid/视觉四条新线；v1.5 部分含预注册协议、五个独立复现的梦增益、容量边界三线证据、
 > 宽潜态病态的排除链与治愈（含对自家 v1.1"表达力天花板"结论的公开撤回）、
 > 移动标尺与仪器修复、健康仪器上的 A3 重测、四世界宽度天花板、
 > **非平稳轴的撤回-重开-完整测量（建立/反转/维持三段曲线）与"梦的适用域=出生期"划定、
@@ -82,13 +82,13 @@ bit-identical batches, wins both teacher-forced one-step and 16-step
 open-loop observation prediction at this scale — leaving Somnium a registered
 residue (slower error compounding) and a closed external-baseline question.
 
-**Post-v1.5 update (Dec 2026, ITER16–23; paper v1.6 LaTeX draft updated):**
+**Post-v1.5 update (Dec 2026, ITER16–23; published as paper v1.6, DOI 10.5281/zenodo.25179300):**
 P1 open-loop rollout training (`ITER16/16b`) reveals a strict `k=1` vs `k=16` Pareto trade-off (`k=16 +37.33 pp` at the cost of `k=1 -23.43 pp`, Kill);
 P2 `SlotMemory` (`ITER17`) achieves only `1.17×` `D=64` recall vs the `2.0×` gate (Kill);
 P3/P5 out-of-grid MiniGrid (`DoorKey-6x6/8x8`, `UnlockPickup`) passes learnability `3/3` at `d_h=256, 1800` cycles, revealing a conditional dream speedup (`~1.33–1.34×`) that emerges only when wake faces a cold-start or difficulty bottleneck (`UnlockPickup ~1.00×`);
 P4 `56×56` RGB vision (`ITER19–21`) cures dream negative transfer via `latent_imagine` (`-8.33 → +0.67 pp`) and closes `k=1` to `0.96` vs AR `0.98`, while `k=8` (`0.84` vs `0.93`) closes the visual line at its measured boundary. See [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md).
 
-Docs: [Paper v1.6 draft (PDF)](paper/somnium-paper-v1.6.pdf) · [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [Post-v1.5 results (ITER16–23)](ITER16-23-SUMMARY.md) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.23479114](https://doi.org/10.5281/zenodo.23479114) ·
+Docs: [**Paper v1.6 (PDF, latest)**](paper/somnium-paper-v1.6.pdf) · [Paper v1.5 (PDF)](paper/somnium-paper-v1.5.pdf) · [Post-v1.5 results (ITER16–23)](ITER16-23-SUMMARY.md) · [MODEL-CARD](MODEL-CARD.md) · [FUTURE-WORK](FUTURE-WORK.md) · [MCP 服务器](mcp/) · [跨 harness 接入](integrations/) · [DOI: 10.5281/zenodo.23278219](https://doi.org/10.5281/zenodo.23278219) · latest version [10.5281/zenodo.25179300](https://doi.org/10.5281/zenodo.25179300) ·
 [MODEL-INTRO](MODEL-INTRO.md) ·
 [PRINCIPLES](PRINCIPLES.md) · [ROADMAP/experiment history](ROADMAP.md) ·
 [MODEL-NAME](MODEL-NAME.md) · [PHASE1](PHASE1.md) ·
@@ -119,7 +119,9 @@ Docs: [Paper v1.6 draft (PDF)](paper/somnium-paper-v1.6.pdf) · [Paper v1.5 (PDF
 
 ## 当前状态
 
-**🏁 v1.5 终版已发布（2026-10-19）——项目进入结项收尾**。13 页全卷 visual-judge
+**📄 最新：论文 v1.6 已发布（2026-12-14，[10.5281/zenodo.25179300](https://doi.org/10.5281/zenodo.25179300)；14 页）**——在 v1.5 基础上纳入 ITER16–23（P0–P5 全线：开环分解、开环训练、槽位记忆、MiniGrid 网格外世界、视觉世界模型），全部预注册、负结果照记。概念 DOI `10.5281/zenodo.23278219` 已指向 v1.6。项目已归档（2026-12-08），仓库保持公开只读用途。
+
+**历史：v1.5 终版已发布（2026-10-19）——当时的结项收尾**。13 页全卷 visual-judge
 独立验收通过（含夜一事实序列勘误：注释/图注/正文与数据三处统一）；模型卡
 [MODEL-CARD.md](MODEL-CARD.md) 与结项清单 [CLOSURE-CHECKLIST.md](CLOSURE-CHECKLIST.md) 就绪。
 **终局图景**：梦的适用域=出生期（五条独立证据：行为迁移/语义建立/反转/维持/防遗忘）；
@@ -131,7 +133,7 @@ Docs: [Paper v1.6 draft (PDF)](paper/somnium-paper-v1.6.pdf) · [Paper v1.5 (PDF
 git 历史经三次零残留净化（2026-10-19/20：个人标识与路径替换、旧 v1.2 源码包脱敏重建、
 备用邮箱全历史抹除；内容树哈希逐位不变）。2026-10-20 以全新对象库发布公开仓
 （旧私有仓留档），Release 源码快照指向终版。
-- **v1.5 后续（2026-12，ITER16–23）**：已完成 P0–P4 十族预注册 L4 GPU 实验（3 seeds/组，全部入 `results/registry.md` 与 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)），`paper/main.tex` 已同步更新为 v1.6 草稿。
+- **v1.5 后续（2026-12，ITER16–23）**：已完成 P0–P4 十族预注册 L4 GPU 实验（3 seeds/组，全部入 `results/registry.md` 与 [ITER16-23-SUMMARY.md](ITER16-23-SUMMARY.md)），已作为论文 **v1.6** 发布（[10.5281/zenodo.25179300](https://doi.org/10.5281/zenodo.25179300)，2026-12-14）。
 三大纪律：预注册阈值跑前锁定、负结果照记登记表、哲学词必须绑定机制。
 
 ## 纪律
