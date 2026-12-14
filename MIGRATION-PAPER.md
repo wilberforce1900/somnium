@@ -134,7 +134,7 @@ paper/
 
 **迁移时请确保带走**：`ITER16*`–`ITER23*-PLAN.md`（各含 §-R 判决）、`ITER16-23-SUMMARY.md`、`experiments/{openloop,memory,minigrid,visual}/`、`src/{memory,visual}.py`、`tests/test_iter16–19.py`、`paper/somnium-paper-v1.6.pdf`、`paper/somnium-paper-source-v1.6.tar.gz`。
 
-### 4.1 ⚠️ v1.6 发布面的三处不同步（迁前或迁后择机修）
+### 4.1 v1.6 发布面的三处不同步（2026-12-14 用户批准全部修正；状态见表）
 
 | # | 问题 | 现状 | 修法 |
 |---|---|---|---|
@@ -142,8 +142,9 @@ paper/
 | b | **GitHub README 把 v1.5 标为 “latest version”**，并称 v1.6 为 “草稿” | README 第 36/85/91 行 | 改 README：v1.6 为已发布、latest = `25179300` |
 | c | **v1.6 资产未加入 GitHub Release `v0.1-paper`** | Release 仍是 11 个资产（到 v1.5） | `gh release upload v0.1-paper paper/somnium-paper-v1.6.pdf paper/somnium-paper-source-v1.6.tar.gz`，并补 release notes |
 
-- b、c 随时可做（GitHub 侧无时间限制）；**a 有 30 天窗口**，与 v1.5 当时的首页 DOI 勘误同型（那次也是重编译+替换）。
-- 若决定不动 PDF：至少修 b、c，并在 Zenodo v1.6 记录描述里加一句“首页所印为概念 DOI，本版本 DOI 为 10.5281/zenodo.25179300”（元数据随时可改）。
+- **b ✅ 已修**（`d53781a`）：README 10 处 + MODEL-CARD 2 处——v1.6 标为已发布、latest=`25179300`、去 draft、当前状态段更新。
+- **a 进行中**：`main.tex` 第 30 行已改为 `v1.6 preprint · DOI: 10.5281/zenodo.25179300`；重编译后替换 git 内 PDF/源码包，再于 30 天窗口内 Zenodo 自助替换。
+- **c 待 a 完成**：用最终 PDF 一次上传（避免重复替换）；release notes 已备稿。
 
 
 ---
