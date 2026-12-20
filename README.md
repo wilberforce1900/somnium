@@ -92,7 +92,7 @@ Docs: [**Paper v1.6 (PDF, latest)**](paper/somnium-paper-v1.6.pdf) · [Paper v1.
 [MODEL-INTRO](MODEL-INTRO.md) ·
 [PRINCIPLES](PRINCIPLES.md) · [ROADMAP/experiment history](ROADMAP.md) ·
 [MODEL-NAME](MODEL-NAME.md) · [PHASE1](PHASE1.md) ·
-[run registry](results/registry.md). License: MIT (code); paper: CC BY 4.0.
+[run registry](results/registry.md). Licensed under the MIT + No Claude License (MITNC-1.0) — see [LICENSE](LICENSE) (code); paper: CC BY 4.0.
 
 
 核心主张：模型发育**从做梦开始**——混沌（噪声底质）→ 梦（内生潜空间滚动）→ 醒（现实锚定）
